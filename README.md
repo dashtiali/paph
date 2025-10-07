@@ -1,3 +1,5 @@
+![OpenMind](assets/images/patch_based_tda.png)
+
 ![Patch-TDA](https://img.shields.io/badge/Repository-Patch%20Based%20TDA-blue)
 
 # Patch-TDA (Patch-Based TDA) Package
