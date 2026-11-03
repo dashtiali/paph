@@ -1,36 +1,47 @@
-# pyproject.toml
 [build-system]
 requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "patchtda"
-version = "0.1.0"
+name = "paph"
+version = "0.2.0"
 authors = [
-  { name="Dashti Ali" },
+  { name = "Dashti Ali" },
 ]
-description = "A Python package for patch-based persistent homology computation of volumetric data."
+description = "Patch-Aware Persistent Homology for Volumetric Computed Tomography"
 readme = "README.md"
 requires-python = ">=3.9"
 classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
     "Programming Language :: Python :: 3",
     "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
 ]
-keywords = ["TDA", "Point Cloud", "Volumetric Data"]
+keywords = [
+    "TDA",
+    "topological-data-analysis",
+    "persistent-homology",
+    "computed-tomography",
+    "medical-imaging",
+    "delaunay",
+    "alpha-complex",
+    "paph"
+]
 
-# Optional: if you have dependencies
 dependencies = [
     "numpy>=1.20.0",
     "scipy>=1.7.0",
-    "scikit-learn>=0.24.0",
+    "scikit-learn>=1.0.0",
     "gudhi>=3.7.0",
+    "pandas>=1.4.0",
 ]
 
 [project.urls]
-Homepage = "https://github.com/dashtiali/patch-tda"
-Repository = "https://github.com/dashtiali/patch-tda"
-Issues = "https://github.com/dashtiali/patch-tda/issues"
+Homepage = "https://github.com/dashtiali/paph"
+Repository = "https://github.com/dashtiali/paph"
+Issues = "https://github.com/dashtiali/paph/issues"
 
 [tool.setuptools]
-packages = ["patchtda"]
+packages = ["paph"]
