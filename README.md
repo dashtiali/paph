@@ -127,8 +127,9 @@ If you use PAPH in your research, please cite:
 @article{ali2026paph,
   title={Patch-Aware Persistent Homology for Volumetric Computed Tomography},
   author={Ali, Dashti and others},
-  journal={IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)},
-  year={2026}
+  journal={IEEE Transactions on Medical Imaging},
+  year={2026},
+  note={Manuscript submitted for publication}
 }
 ```
 
