@@ -12,19 +12,20 @@
 
 ## Method Overview
 
-Rather than concatenating spatial coordinates and intensity values into a joint point cloud, PAPH separates geometric structure from intensity filtrations:
+PAPH computes persistent homology by separating 3-D spatial geometry from intensity values:
 
 1. **Spatial Complex:** A 3-D Delaunay triangulation is constructed on physical patch centroids $\mathbf{c}_i = (z_i \cdot s_z, y_i \cdot s_y, x_i \cdot s_x)$ in $\mathbb{R}^3$.
 2. **Intensity Filtrations:** Scalar intensity descriptors (mean, standard deviation, entropy, etc.) induce lower-star sublevel filtrations ($f(\sigma) = \max_{v \in \sigma} f(v)$) or power distance (weighted alpha) filtrations on the pre-built 3-D triangulation.
-3. **Efficiency:** Evaluating multiple intensity descriptors on a shared simplicial complex operates in $\mathcal{O}(k \cdot n)$ time without reconstructing the underlying triangulation.
+
+With lower-star filtration, the triangulation is built once and can be reused and re-filtered across different statistical descriptors to compute additional persistence diagrams without reconstructing the complex.
 
 ---
 
 ## Features
 
 - **Anisotropic Voxel Support:** Maps physical millimeter dimensions to voxel grids $(p_z, p_y, p_x)$ to account for non-isotropic CT slice thicknesses.
-- **Mask-Aware Patch Summarization:** Calculates intensity statistics strictly over in-mask voxels, avoiding background padding (-1024 HU) artifacts at boundaries.
-- **Reusable Complex Engine:** Computes pure geometric Alpha barcodes and sublevel lower-star or weighted alpha re-filtrations with affine-hull projection guards for degenerate point sets.
+- **Mask-Aware Patch Summarization:** Calculates intensity statistics strictly over in-mask voxels, avoiding background padding artifacts at boundaries.
+- **Reusable Complex Engine:** Computes pure geometric Alpha barcodes and reuses the underlying complex for lower-star re-filtrations across different statistical descriptors (alongside weighted alpha filtrations).
 - **Persistence Statistics:** Computes 38 summary statistics per homology dimension ($H_0, H_1, H_2$), yielding 114 features per filtration block (Births, Deaths, Midpoints, Lifespans, Count, and Entropy).
 - **Scikit-Learn API:** `PAPHExtractor` integrates with standard `sklearn.pipeline.Pipeline` and cross-validation workflows.
 
@@ -134,5 +135,3 @@ If you use PAPH in your research, please cite:
 ## License
 
 Distributed under the MIT License. See `LICENSE` for details.
-
-**Author:** Dashti Ali
